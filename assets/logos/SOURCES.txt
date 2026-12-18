@@ -1,0 +1,11 @@
+Logo manbalari (har bir logo o'z egasining savdo belgisi; faqat texnologiyani ko'rsatish uchun ishlatiladi):
+- php, laravel, composer, mysql, postgresql, redis, git, gitlab, github, docker, nginx, linux,
+  rabbitmq, sentry, amazonwebservices: Devicon 2.16.0 (MIT) — LICENSE-devicon.txt
+- nginx-mark.svg: Simple Icons 16.41.0 (CC0-1.0), rang #009639
+- horizon.svg: Simple Icons 16.41.0 (CC0-1.0), rang #405263
+- pest.svg: github.com/pestphp/art (v3/logo.svg), faqat "P" belgisi kesib olingan
+- phpunit.svg: github.com/sebastianbergmann/phpunit-website (public/img/phpunit.svg)
+- phpstan.png: github.com/phpstan/phpstan (website/src/images/logo.png)
+SQL va PHP-FPM'ning rasmiy logosi yo'q: ular uchun oddiy ikonka ishlatilgan.
+
+- mono/: oq belgilar. Simple Icons 16.41.0 (CC0-1.0); pest, phpunit, aws, phpstan — yuqoridagi rasmiy logolarning oq varianti
