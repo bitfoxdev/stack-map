@@ -23,6 +23,7 @@ function setTheme(t) {
   try { localStorage.setItem('sm-theme', t); } catch (e) { /* storage yopiq */ }
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#F3F8FF' : '#0A1426');
   renderHeader();
+  if (document.body.classList.contains('is-auth')) { render(); app.querySelector('[data-action="theme"]')?.focus(); return; }
   topbar.querySelector('[data-action="theme"]')?.focus();
 }
 
@@ -907,30 +908,32 @@ function viewLogin(ctx) {
   const configured = store.isConfigured();
   return {
     title: 'Kirish',
-    html: `<div class="container"><div class="auth-shell">
-      <div class="auth-brand">
-        <div class="auth-brand-text">
-          <div class="brand" style="color:#FFFFFF"><span class="brand-mark auth-mark" aria-hidden="true">S</span><span>StackMap</span></div>
+    html: `<div class="auth-page">
+      <div class="auth-side">
+        <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">S</span><span>Stack<span class="accent">Map</span></span></a>
+        <div>
           <h1>Texnologiyalarni bir joyda o'rganing</h1>
           <p>Darslar, intervyu savollari va testlar. Google bilan kirsangiz, progressingiz har bir qurilmada saqlanadi.</p>
-          <ul class="auth-points">
-            <li>${CHECK_ICON}Progress har qurilmada saqlanadi</li>
-            <li>${CHECK_ICON}Test natijalari va xatolar tarixi</li>
-            <li>${CHECK_ICON}Mehmon progressi hisobga ko'chiriladi</li>
-          </ul>
+          <img src="assets/hero.webp" width="1152" height="768" alt="">
         </div>
-        <img class="auth-art" src="assets/hero.webp" width="1152" height="768" alt="">
+        <div class="muted small">&copy; 2026 Stack Map</div>
       </div>
-      <div class="auth-form">
-        <h2>Kirish</h2>
-        <p class="muted" style="margin:8px 0 0">Google hisobingiz bilan bir bosishda kiring.</p>
-        <button class="btn btn-google btn-block" type="button" style="margin-top:28px" data-action="signin"${configured ? '' : ' disabled'}>${ICONS.google} Google bilan kirish</button>
-        ${configured ? '' : `<div class="alert"><strong>Firebase hali sozlanmagan.</strong> <code class="ic">js/firebase-config.js</code> faylini to'ldiring. Shungacha sayt mehmon rejimida ishlaydi.</div>`}
-        <div class="divider">yoki</div>
-        <a class="btn btn-outline btn-block" href="#/stacks">Mehmon sifatida davom etish</a>
-        <p class="muted small" style="margin:18px 0 0;line-height:1.6">Mehmon rejimida progress shu brauzerda saqlanadi. Keyin kirsangiz, u hisobingizga ko'chiriladi.</p>
+      <div class="auth-main">
+        <div class="auth-top">
+          <a class="link small" href="#/">← Bosh sahifa</a>
+          <button class="icon-btn" type="button" data-action="theme" aria-label="${getTheme() === 'dark' ? "Yorug' mavzuga o'tish" : "Qorong'i mavzuga o'tish"}">${getTheme() === 'dark' ? ICONS.sun : ICONS.moon}</button>
+        </div>
+        <div class="card auth-box">
+          <h2>Kirish</h2>
+          <p class="muted" style="margin:6px 0 0">Google hisobingiz bilan bir bosishda kiring.</p>
+          <button class="btn btn-google btn-block" type="button" style="margin-top:28px" data-action="signin"${configured ? '' : ' disabled'}>${ICONS.google} Google bilan kirish</button>
+          ${configured ? '' : `<div class="alert"><strong>Firebase hali sozlanmagan.</strong> <code class="ic">js/firebase-config.js</code> faylini to'ldiring. Shungacha sayt mehmon rejimida ishlaydi.</div>`}
+          <div class="divider">yoki</div>
+          <a class="btn btn-outline btn-block" href="#/stacks">Mehmon sifatida davom etish</a>
+          <p class="muted small" style="margin:18px 0 0;line-height:1.6">Mehmon rejimida progress shu brauzerda saqlanadi. Keyin kirsangiz, u hisobingizga ko'chiriladi.</p>
+        </div>
       </div>
-    </div></div>`,
+    </div>`,
     actions: {
       async signin(el) {
         el.disabled = true;
@@ -1042,6 +1045,7 @@ function render({ nav = false } = {}) {
   }
   stopRoadmap();
   currentView = view || viewNotFound();
+  document.body.classList.toggle('is-auth', path === '/login');
   app.innerHTML = currentView.html;
   document.title = currentView.title ? `${currentView.title} · Stack Map` : 'Stack Map — texnologiyalar xaritasi';
   renderHeader();
